@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111418">
+<title>TV Player Settings</title>
+<link rel="stylesheet" href="/settings.css">
+</head>
+<body>
+<header class="top">
+  <a href="/" class="back" aria-label="Back to library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Library</span></a>
+  <h1>Settings</h1>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Video folders</h2>
+    <p class="hint">Every video in these folders, including sub-folders, is added to the library.</p>
+    <ul id="videoList" class="dirs"></ul>
+    <button type="button" class="btn" data-add="video">+ Add video folder</button>
+  </section>
+
+  <section class="panel">
+    <h2>Subtitle folders</h2>
+    <p class="hint">Subtitle files here are matched to videos by name, season and episode.</p>
+    <ul id="subList" class="dirs"></ul>
+    <button type="button" class="btn" data-add="sub">+ Add subtitle folder</button>
+  </section>
+
+  <section class="panel">
+    <h2>Playback and matching</h2>
+    <label class="field">Preferred languages (comma separated)
+      <input id="langs" type="text" placeholder="en, eng, english">
+    </label>
+    <label class="field">Default subtitle size (1 to 14)
+      <input id="size" type="number" min="1" max="14">
+    </label>
+    <label class="field">Rescan every (minutes)
+      <input id="rescan" type="number" min="1" max="1440">
+    </label>
+  </section>
+
+  <section class="panel">
+    <h2>Automatic subtitles</h2>
+    <p class="hint">OpenSubtitles.com API keys, one per line. When a key runs out of quota or fails, the next one is tried automatically. Missing or low-confidence subtitles are fetched a few at a time in the background.</p>
+    <label class="field">API keys
+      <textarea id="osKeys" rows="4" style="width:100%;margin-top:6px;padding:10px 12px;background:#0d0f12;color:#e8eaed;border:1px solid #3c4149;border-radius:8px;font:inherit;resize:vertical"></textarea>
+    </label>
+    <div id="osQuota" class="hint"></div>
+  </section>
+
+  <div class="savebar">
+    <span id="status" role="status"></span>
+    <button type="button" id="save" class="btn primary">Save and rescan</button>
+  </div>
+</main>
+
+<div id="picker" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+  <div class="sheet">
+    <header>
+      <h3 id="pickTitle">Choose a folder</h3>
+      <button type="button" id="pickClose" class="btn" aria-label="Close">&times;</button>
+    </header>
+    <div class="pathbar">
+      <input id="pathInput" type="text" placeholder="/full/path/to/folder" autocapitalize="off" autocomplete="off" spellcheck="false">
+      <button type="button" id="pathGo" class="btn small">Go</button>
+    </div>
+    <div class="quick">
+      <button type="button" class="chip" data-go="/storage/emulated/0">Phone storage</button>
+      <button type="button" class="chip" data-go="/storage/emulated/0/Download">Downloads</button>
+      <button type="button" class="chip" data-go="/storage/emulated/0/Movies">Movies</button>
+      <button type="button" class="chip" data-go="/storage/emulated/0/DCIM">Camera</button>
+      <button type="button" class="chip" data-go="/storage">SD card</button>
+    </div>
+    <label class="hiddenopt"><input type="checkbox" id="showHidden"> Show hidden folders</label>
+    <div class="crumb" id="crumb"></div>
+    <p id="pickError" class="error" hidden></p>
+    <ul id="pickList" class="dirs"></ul>
+    <footer>
+      <button type="button" id="pickUse" class="btn primary">Use this folder</button>
+    </footer>
+  </div>
+</div>
+
+<script src="/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>TV Player</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>TV Player</h1>
+  <input id="q" type="search" placeholder="Search" aria-label="Search library">
+  <a href="/moviebox" class="iconlink">MovieBox</a>
+  <a href="/dvd" class="iconlink">DVD</a>
+  <a href="/settings" class="iconlink">Settings</a>
+  <button id="mpvBtn" class="btn hidden" type="button">mpv: off</button>
+  <button id="installBtn" class="btn hidden" type="button">Install app</button>
+  <button id="rescan" class="btn" type="button">Rescan</button>
+</header>
+
+<main>
+  <p id="stats" class="stats"></p>
+  <div id="empty" class="empty hidden">
+    <p>No videos yet. Add a video folder in <a href="/settings">Settings</a>, then press Rescan.</p>
+  </div>
+  <div id="list"></div>
+</main>
+
+<div id="player" class="player hidden" role="dialog" aria-label="Player">
+  <video id="v" playsinline preload="metadata"></video>
+  <div id="cap" class="caption" aria-live="polite"></div>
+  <div id="subStat" class="substat hidden" role="status"></div>
+  <div id="gest" class="gest"></div>
+
+  <div class="hud top-bar">
+    <button id="bBack" class="ib" type="button" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="ttl"></div>
+    <button id="bLock" class="ib" type="button" aria-label="Lock screen"></button>
+    <button id="bMenu" class="ib" type="button" aria-label="Subtitles and adjustments">CC</button>
+  </div>
+
+  <div class="hud bottom-bar">
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+    <div class="row">
+      <span id="tc" class="time">0:00</span>
+      <div class="transport">
+        <button id="bPrev" class="ib" type="button" aria-label="Previous">&#9198;</button>
+        <button id="bBk" class="ib" type="button" aria-label="Back 10 seconds">&#10554;</button>
+        <button id="bPlay" class="ib big" type="button" aria-label="Play or pause">&#9654;</button>
+        <button id="bFw" class="ib" type="button" aria-label="Forward 10 seconds">&#10555;</button>
+        <button id="bNext" class="ib" type="button" aria-label="Next">&#9197;</button>
+      </div>
+      <span id="td" class="time">0:00</span>
+    </div>
+    <div class="row">
+      <button id="bSpd" class="chip" type="button">1x</button>
+      <button id="bFit" class="chip" type="button">Fit</button>
+      <button id="bRot" class="chip" type="button">Landscape</button>
+      <button id="bCC" class="chip on" type="button">CC</button>
+      <button id="bAlt" class="chip" type="button">Switch sub</button>
+      <button id="bFS" class="chip" type="button" aria-label="Fullscreen">&#x26F6;</button>
+    </div>
+  </div>
+
+  <button id="unlock" class="unlock hidden" type="button" aria-label="Unlock screen"></button>
+  <div id="sheet" class="sheet hidden"></div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="/app.js"></script>
+<script src="/reconnect.js"></script>
+<script src="/install.js"></script>
+<script src="/live.js"></script>
+</body>
+</html>

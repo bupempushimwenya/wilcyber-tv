@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<link rel="manifest" href="/manifest.json">
+<title>MovieBox · TV Player</title>
+<link rel="stylesheet" href="/moviebox.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="/" aria-label="Back to the TV Player library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Library</span></a>
+  <div class="logo" id="logo">Movie<b>Box</b></div>
+  <form class="search" id="searchForm" role="search">
+    <svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="q" placeholder="Search movies and series…" autocomplete="off" enterkeyhint="search" aria-label="Search">
+    <button type="submit">Search</button>
+  </form>
+  <button class="ghost pill" id="dlToggle" type="button" aria-label="Downloads">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="dlCount" class="count" hidden>0</span>
+  </button>
+  <button class="ghost pill" id="gooToggle" type="button" title="Also search Goojara">Goojara</button>
+  <button class="ghost tok" id="tokBtn" type="button" title="Set guest token manually">Token</button>
+</header>
+
+<nav class="views" aria-label="Views">
+  <button type="button" class="on" data-view="discover">Discover</button>
+  <button type="button" data-view="saved">Downloaded <span id="savedCount" class="count" hidden>0</span></button>
+</nav>
+
+<main>
+  <div id="status" role="status"></div>
+
+  <section id="discover">
+    <div id="homeWrap">
+      <div id="tabs" class="chips"></div>
+      <div id="filters" class="filters"></div>
+      <div id="banner" class="banner"></div>
+      <div id="rows"></div>
+      <h2 class="sec" id="secTitle">Discover</h2>
+      <div id="browse" class="grid"></div>
+      <div id="more" class="more"></div>
+    </div>
+    <div id="results" class="grid" hidden></div>
+  </section>
+
+  <section id="saved" hidden></section>
+</main>
+
+<!-- title sheet: an online title or a saved copy -->
+<div id="modal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="hero" id="hero">
+      <button class="close" id="closeBtn" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg><span>Back</span></button>
+      <button class="mdl" id="mDl" type="button" aria-label="Downloads" title="Downloads">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+        <span class="mdn busy" id="mDlBusy" hidden>0</span>
+        <span class="mdn ok" id="mDlDone" hidden>0</span>
+      </button>
+      <div class="head">
+        <img id="mPoster" alt="" hidden>
+        <div class="htxt">
+          <h2 id="mTitle"></h2>
+          <div class="sub" id="mSub"></div>
+        </div>
+      </div>
+    </div>
+    <div class="body">
+      <div id="mDescSk" class="desc-sk" hidden>
+        <div class="sk line"></div><div class="sk line"></div><div class="sk line short"></div>
+      </div>
+      <p class="desc" id="mDesc"></p>
+
+      <div class="player" id="player">
+        <video id="video" controls playsinline webkit-playsinline x5-playsinline preload="metadata"></video>
+        <div class="msg" id="vmsg"></div>
+      </div>
+
+      <div id="onlineOnly">
+        <div id="seasonBox" hidden>
+          <div class="lab">Season</div>
+          <div class="chipbar" id="seasons"></div>
+        </div>
+        <div id="epBox" hidden>
+          <div class="lab"><span>Episode</span><button class="linkbtn" id="saveSeason" type="button" hidden>Save all available</button></div>
+          <div class="epgrid" id="eps"></div>
+        </div>
+
+        <select id="quality" hidden></select>
+        <select id="subSel" hidden></select>
+        <div class="controls" id="controls">
+          <label id="altLab" hidden><span>Source</span> <select id="altSel"></select></label>
+          <label><span id="dlLab">Download quality</span> <select id="dlQuality"></select></label>
+          <label id="biliResLab" hidden><span>Quality</span> <select id="biliRes"></select></label>
+        </div>
+        <div id="ctlSk" class="controls" hidden>
+          <div class="sk ctl"></div>
+        </div>
+      </div>
+
+      <div id="localOnly" hidden>
+        <div class="lab">Downloaded</div>
+        <div class="epgrid" id="localEps"></div>
+      </div>
+
+      <div class="actions" id="actions">
+        <button id="playBtn" type="button" disabled>&#9654; Play</button>
+        <button id="saveBtn" class="save" type="button" disabled>
+          <span class="fill" id="saveFill"></span><span class="lbl" id="saveLbl">Download</span>
+        </button>
+        <a class="btn ghost disabled" id="dlBtn" href="#" download>File</a>
+        <a class="btn ghost disabled" id="subDl" href="#" download>.srt</a>
+        <span id="epNav" hidden>
+          <button class="ghost" id="prevEp" type="button">&#9664; Prev</button>
+          <button class="ghost" id="nextEp" type="button">Next &#9654;</button>
+        </span>
+        <a class="btn ghost" id="openTv" href="/" hidden>Open TV Player</a>
+      </div>
+      <div class="note" id="note"></div>
+
+      <div id="castBox" hidden>
+        <div class="lab"><span>Cast &amp; crew <b id="castCount"></b></span><button class="linkbtn" id="castToggle" type="button" hidden>Show all</button></div>
+        <div class="castrow" id="castRow"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- cast / crew member page -->
+<div id="person" aria-hidden="true">
+  <div class="psheet" role="dialog" aria-modal="true" aria-labelledby="pName">
+    <button class="pback" id="pBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+    <div class="phead">
+      <div id="pPh" class="pph"></div>
+      <div class="ptxt">
+        <h2 id="pName"></h2>
+        <div class="psub" id="pSub"></div>
+        <div class="psub" id="pCount"></div>
+      </div>
+    </div>
+    <div class="pbody">
+      <div id="pFilters"></div>
+      <div class="grid" id="pGrid"></div>
+      <div class="more" id="pMore"></div>
+    </div>
+  </div>
+</div>
+
+<!-- downloads panel -->
+<aside id="tray" class="tray" aria-hidden="true" aria-label="Downloads">
+  <div class="trayhead">
+    <h3>Downloads</h3>
+    <button class="ghost pill" id="trayClose" type="button" aria-label="Close">&#10005;</button>
+  </div>
+  <div id="trayBody"></div>
+</aside>
+
+<dialog id="tokDlg">
+  <h3>Guest token</h3>
+  <p id="tokInfo">The server fetches a guest token automatically. If that fails, paste the <code>mb_token</code> cookie from the website here.</p>
+  <textarea id="tokText" placeholder="eyJhbGciOi…"></textarea>
+  <div class="actions">
+    <button id="tokSave" type="button">Save</button>
+    <button class="ghost" id="tokCancel" type="button">Close</button>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/moviebox.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "listen": "0.0.0.0:8032",
+  "videoDirs": [
+    "/home/ignitius/projects/tvapp/shared"
+  ],
+  "subtitleDirs": [
+    "/home/ignitius/projects/tvapp"
+  ],
+  "preferredLangs": [
+    "en",
+    "eng",
+    "english"
+  ],
+  "subtitleSize": 5,
+  "rescanMinutes": 10,
+  "openSubtitlesKeys": [
+    "4aEEh0xIbo7CGMiKqtEJpswDxK6rizhi"
+  ]
+}

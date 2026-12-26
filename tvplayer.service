@@ -1,0 +1,15 @@
+[Unit]
+Description=TV Player (local)
+After=network.target
+
+[Service]
+Type=simple
+User=ignitius
+Group=ignitius
+WorkingDirectory=/home/ignitius/tvplayer
+ExecStart=/home/ignitius/tvplayer/tvapp -config /home/ignitius/tvplayer/config.json -state /home/ignitius/tvplayer/state.json
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
